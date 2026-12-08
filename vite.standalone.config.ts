@@ -1,0 +1,11 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { viteSingleFile } from 'vite-plugin-singlefile';
+
+export default defineConfig({
+  plugins: [react(), viteSingleFile()],
+  define: { 'import.meta.env.VITE_STANDALONE': JSON.stringify('true') },
+  base: './',
+  publicDir: false,
+  build: { target: 'es2022', outDir: 'standalone', emptyOutDir: true, assetsInlineLimit: 2_000_000, cssCodeSplit: false },
+});
